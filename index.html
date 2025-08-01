@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2REAL - Elevate Reality</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Parallax Effect */
+    .parallax {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Fade-in Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    /* Infinite Scroll Animation */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      animation: marquee 40s linear infinite;
+    }
+
+    .animate-scroll {
+      animation: scroll 30s linear infinite;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body class="bg-[#2F3C7E] text-white font-sans">
+  <!-- Header -->
+  <header class="backdrop-blur-md bg-black/30 text-white p-4 border-b border-white/30 fixed top-0 left-0 w-full z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <a href="#" class="flex items-center space-x-2 hover:opacity-80 transition">
+          <img src="logo.png" alt="V2REAL Logo" class="h-8 w-8" />
+          <h1 class="text-3xl font-bold">V2REAL</h1>
+        </a>
+      </div>
+      <nav class="space-x-4">
+        <a href="#services" class="hover:text-gray-300 text-2xl">Services</a>
+        <a href="#portfolio" class="hover:text-gray-300 text-2xl">Portfolio</a>
+        <a href="#contact" class="hover:text-gray-300 text-2xl">Contact</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- Hero -->
+    <section class="relative h-screen flex items-center justify-center bg-cover bg-center parallax"
+      style="background-image: url('design.jpg');">
+      <div class="bg-black bg-opacity-35 w-full h-full absolute top-0 left-0"></div>
+      <div class="relative z-10 text-center text-white px-4 fade-in">
+        <h2 class="text-5xl font-bold mb-4">Elevate Reality with Precision Engineering</h2>
+        <p class="text-xl max-w-xl mx-auto">Delivering expert CAD modeling, advanced 3D prototyping, and bespoke design
+          services to transform your ideas into reality.</p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-16 bg-cover bg-center parallax relative">
+      <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+      <div class="relative max-w-6xl mx-auto px-4 text-white">
+        <h3 class="text-3xl font-bold mb-8 text-center">Our Services</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <a href="CM.htm" target="_blank" class="block transform hover:scale-105 transition duration-300">
+            <div
+              class="p-6 border rounded-lg shadow text-center bg-white/10 backdrop-blur-md hover:bg-white/20 hover:shadow-xl cursor-pointer">
+              <img src="cad.jpg" alt="CAD Modelling" class="w-full h-40 object-cover mb-4 rounded" />
+              <h4 class="text-xl font-semibold mb-2">CAD Modelling</h4>
+              <p>Precision 3D models for engineering and product design, with custom solutions tailored to your project
+                needs.
+              </p>
+            </div>
+          </a>
+          <a href="3d.htm" target="_blank" class="block transform hover:scale-105 transition duration-300">
+            <div
+              class="p-6 border rounded-lg shadow text-center bg-white/10 backdrop-blur-md hover:bg-white/20 hover:shadow-xl cursor-pointer">
+              <img src="3d.jpeg" alt="3D Prototyping" class="w-full h-40 object-cover mb-4 rounded" />
+              <h4 class="text-xl font-semibold mb-2">3D Prototyping</h4>
+              <p>Rapid development of functional prototypes to validate design concepts and accelerate innovation.</p>
+            </div>
+          </a>
+          <a href="SA.htm" target="_blank" class="block transform hover:scale-105 transition duration-300">
+            <div
+              class="p-6 border rounded-lg shadow text-center bg-white/10 backdrop-blur-md hover:bg-white/20 hover:shadow-xl cursor-pointer">
+              <img src="custom.jpg" alt="Custom Design" class="w-full h-40 object-cover mb-4 rounded" />
+              <h4 class="text-xl font-semibold mb-2">Structural Analysis </h4>
+              <p>Detailed structural and thermal analysis using ANSYS and advanced simulation tools for performance
+                validation.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prototypes with Infinite Scroll -->
+    <section id="portfolio" class="py-16 bg-[#2F3C7E] text-center">
+      <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Heading at the top -->
+        <h3 class="text-3xl font-bold mb-10 text-white drop-shadow-sm">PORTFOLIO</h3>
+
+        <!-- Scrolling Animation of Prototypes -->
+        <div class="overflow-x-auto whitespace-nowrap pb-12">
+          <div class="overflow-hidden relative">
+            <div class="flex animate-marquee space-x-8 w-max">
+              <!-- Cards Group 1 -->
+              <div class="flex space-x-8">
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="jet.jpg" alt="Mini Jet Engine" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Mini Jet Engine</h4>
+                  <p class="text-sm text-gray-600">3D-printed turbine prototype demonstrating airflow and structure.</p>
+                </div>
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="cad p.jpeg" alt="Custom Casing" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Custom Casing</h4>
+                  <p class="text-sm text-gray-600">Lightweight casing for electronic devices.</p>
+                </div>
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="roll.jpg" alt="Roll Monitor" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Roll Monitor</h4>
+                  <p class="text-sm text-gray-600">Portable, rollable screen prototype for mobile professionals.</p>
+                </div>
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="12.jpeg" alt="Mini Fan Blade" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Mini Fan Blade</h4>
+                  <p class="text-sm text-gray-600">Aerodynamic fan design using ABS material.</p>
+                </div>
+              </div>
+
+              <!-- Cards Group 2 (Duplicate for infinite loop) -->
+              <div class="flex space-x-8">
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="jet.jpg" alt="Mini Jet Engine" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Mini Jet Engine</h4>
+                  <p class="text-sm text-gray-600">3D-printed turbine prototype demonstrating airflow and structure.</p>
+                </div>
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="cad p.jpeg" alt="Custom Casing" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Custom Casing</h4>
+                  <p class="text-sm text-gray-600">Lightweight casing for electronic devices.</p>
+                </div>
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="roll.jpg" alt="Roll Monitor" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Roll Monitor</h4>
+                  <p class="text-sm text-gray-600">Portable, rollable screen prototype for mobile professionals.</p>
+                </div>
+                <div class="border rounded-lg shadow p-4 bg-white text-black w-72 flex-shrink-0">
+                  <img src="12.jpeg" alt="Mini Fan Blade" class="rounded mb-4" />
+                  <h4 class="text-xl font-semibold mb-2">Mini Fan Blade</h4>
+                  <p class="text-sm text-gray-600">Aerodynamic fan design using ABS material.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-white text-black">
+      <div class="max-w-3xl mx-auto px-4 text-center">
+        <h3 class="text-3xl font-bold mb-4 drop-shadow-sm">Get in Touch</h3>
+        <p class="mb-8 drop-shadow-sm">Have a project or idea? Reach out to us via the form, email, or WhatsApp.</p>
+
+        <!-- Contact Form -->
+        <form action="mailto:v2real@example.com" method="POST" enctype="text/plain" class="space-y-4 text-left">
+          <input type="text" placeholder="Your Name" name="name" required
+            class="w-full p-3 border rounded text-black" />
+          <input type="email" placeholder="Your Email" name="email" required
+            class="w-full p-3 border rounded text-black" />
+          <textarea placeholder="Your Message" name="message" rows="4" required
+            class="w-full p-3 border rounded text-black"></textarea>
+
+          <!-- Buttons with Icons -->
+          <div class="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0">
+            <!-- Send Email Button -->
+            <a href="https://mail.google.com/mail/u/1/#inbox?compose=DmwnWtDvfcsrXhZCfjMJPzDcZNSjfpJJqncrcmPxxHZVTgQTWwWNhkBtzcNzPWwQLcHMFDbnZZBv"
+              target="_blank"
+              class="group inline-flex items-center bg-black text-white px-4 py-2 rounded hover:bg-gray-700">
+              <!-- Your Custom Email SVG with hover effect -->
+              <svg class="h-5 w-5 mr-2 transition-colors" viewBox="0 0 439.371 331.469"
+                xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(-145.3305,-145.3305)">
+                  <path d="M 569.374,461.472 L 569.374,160.658 L 160.658,160.658 L 160.658,461.472 L 569.374,461.472 z"
+                    fill="none" stroke="#FBEAEB" stroke-width="30.655" />
+                  <path
+                    d="M 164.46,164.49 L 340.78,343.158 C 353.849,356.328 377.63,356.172 390.423,343.278 L 566.622,165.928"
+                    fill="none" stroke="#FBEAEB" stroke-width="30.655" />
+                  <path d="M 170.515,451.566 L 305.61,313.46" fill="none" stroke="#FBEAEB" stroke-width="30.655" />
+                  <path d="M 557.968,449.974 L 426.515,315.375" fill="none" stroke="#FBEAEB" stroke-width="30.655" />
+                </g>
+              </svg>
+              Send Email
+            </a>
+
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/8260706752?text=Hello%20V2REAL,%20I%20would%20like%20to%20discuss%20a%20project%20opportunity.%20Could%20we%20schedule%20a%20meeting?"
+              target="_blank"
+              class="bg-green-600 text-white px-6 py-2 rounded flex items-center justify-center gap-2 hover:bg-green-700 w-full sm:w-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20.52 3.48A11.943 11.943 0 0012 0C5.373 0 0 5.373 0 12c0 2.118.555 4.095 1.52 5.82L0 24l6.324-1.65A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12 0-3.18-1.242-6.228-3.48-8.52zM12 22c-1.89 0-3.74-.528-5.34-1.5l-.38-.23-3.75.97.99-3.63-.25-.39A9.951 9.951 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.74-7.26l-2.1-.63a1.12 1.12 0 00-1.05.29l-.55.56a8.282 8.282 0 01-3.9-3.9l.56-.55a1.12 1.12 0 00.29-1.05l-.63-2.1a1.12 1.12 0 00-1.05-.8H8.27a1.12 1.12 0 00-1.12 1.12c0 5.065 4.105 9.17 9.17 9.17a1.12 1.12 0 001.12-1.12v-.62a1.12 1.12 0 00-.8-1.05z" />
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </form>
+
+        <!-- Alternate contact methods -->
+        <div class="mt-6 text-sm flex flex-col items-center gap-4">
+          <div class="flex items-center gap-2">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn Logo" class="w-6 h-6" />
+            <a href="https://www.linkedin.com/in/swastik-biswal-b39941271/" target="_blank"
+              class="text-blue-500 underline hover:text-blue-700">
+              Connect on LinkedIn: V2REAL
+            </a>
+          </div>
+        </div>
+  </main>
+  <!-- Footer stays at bottom -->
+  <footer class="bg-gray-900 text-white text-center py-8 w-full">
+    <p> &copy; 2025 V2REAL. All rights reserved.</p>
+  </footer>
+</body>
+
+</html>

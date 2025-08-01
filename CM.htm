@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD Modeling - V2REAL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .scrolling-banner {
+      overflow: hidden;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .scrolling-track {
+      display: flex;
+      width: 200vw;
+      animation: scrollX 20s linear infinite;
+    }
+
+    .scrolling-track img {
+      flex-shrink: 0;
+      width: 33.3333vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    @keyframes scrollX {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#1E3A8A] text-white font-sans overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-md border-b border-white/20 text-white">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <a href="#" onclick="scrollToTop(event)"
+        class="flex items-center space-x-2 hover:opacity-80 transition cursor-pointer">
+        <img src="logo.png" alt="V2REAL Logo" class="h-8 w-8" />
+        <span class="text-2xl"><b>V2REAL :</b> CAD Modelling</span>
+      </a>
+      <nav class="space-x-4 text-sm sm:text-base">
+        <a href="#expertise" class="hover:text-gray-300 transition text-2xl">Expertise</a>
+        <a href="#review" class="hover:text-gray-300 transition text-2xl">Review</a>
+        <a href="#team" class="hover:text-gray-300 transition text-2xl">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <script>
+    function scrollToTop(event) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center text-center">
+    <div class="scrolling-banner">
+      <div class="scrolling-track">
+        <img src="bg1.jpg" />
+        <img src="bg2.jpg" />
+        <img src="bg3.webp" />
+        <img src="bg1.jpg" />
+        <img src="bg2.jpg" />
+        <img src="bg3.webp" />
+      </div>
+    </div>
+    <div class="absolute inset-0 bg-black/60 z-10"></div>
+    <div class="z-20 max-w-3xl px-4">
+      <h1 class="text-5xl font-extrabold mb-4">CAD Modelling</h1>
+      <p class="text-lg leading-relaxed">Transforming your ideas into precise, efficient, and impactful realities with
+        expert engineering and design services.</p>
+    </div>
+  </section>
+
+  <!-- Expertise Section -->
+  <section id="expertise" class="bg-white text-gray-900 py-16 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-10">Our Expertise</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <img src="3d print.jpg" class="w-full h-40 object-cover rounded-md mb-4" />
+          <h3 class="text-xl font-semibold mb-2 text-[#1E3A8A]">3D Modeling & Prototyping</h3>
+          <p class="text-sm text-gray-700">Precision CAD models for manufacturing and fast 3D prototyping</p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <img src="prod.jpg" class="w-full h-40 object-cover rounded-md mb-4" />
+          <h3 class="text-xl font-semibold mb-2 text-[#1E3A8A]">CAD Design</h3>
+          <p class="text-sm text-gray-700">Concept to creation: intuitive, functional and aesthetic design services.</p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <img src="simu.png" class="w-full h-40 object-cover rounded-md mb-4" />
+          <h3 class="text-xl font-semibold mb-2 text-[#1E3A8A]">3D Simulation</h3>
+          <p class="text-sm text-gray-700">Strength, thermal and motion simulations for optimized product performance.
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-center mt-10">
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md w-full max-w-sm">
+          <img src="2d.jpg" class="w-full h-40 object-cover rounded-md mb-4" />
+          <h3 class="text-xl font-semibold mb-2 text-[#1E3A8A]">Technical Documentation</h3>
+          <p class="text-sm text-gray-700">Engineering drawings, user manuals, and BOM documentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section id="review" class="bg-gray-100 text-gray-800 py-16 px-6 relative">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-12">What Our Customers Say</h2>
+
+      <div id="reviewSlider" class="flex flex-nowrap space-x-4 overflow-x-auto scroll-smooth pb-4 scrollbar-hide px-8">
+
+        <!-- Sample Card -->
+        <div class="min-w-[250px] w-[250px] bg-white p-4 rounded-lg shadow-md text-left flex-shrink-0">
+          <img src="roll.jpg"
+            class="w-full h-28 object-contain rounded-md mb-3 transition-transform duration-300 hover:scale-110 cursor-pointer"
+            onclick="openFullscreen(this)" />
+          <h3 class="text-lg font-semibold text-[#1E3A8A] mb-2">Portable 3D-Printed EV Enclosure</h3>
+          <p class="text-sm text-gray-700 mb-3">Robust, waterproof housing for a US-based EV startup.</p>
+          <div class="border-t pt-3 text-sm italic text-gray-600">“The V2REAL team was incredibly responsive.”<br>—
+            Jonathan M., California</div>
+        </div>
+
+        <div class="min-w-[250px] w-[250px] bg-white p-4 rounded-lg shadow-md text-left flex-shrink-0">
+          <img src="roll.jpg"
+            class="w-full h-28 object-contain rounded-md mb-3 transition-transform duration-300 hover:scale-110 cursor-pointer"
+            onclick="openFullscreen(this)" />
+          <h3 class="text-lg font-semibold text-[#1E3A8A] mb-2">Portable 3D-Printed EV Enclosure</h3>
+          <p class="text-sm text-gray-700 mb-3">Robust, waterproof housing for a US-based EV startup.</p>
+          <div class="border-t pt-3 text-sm italic text-gray-600">“The V2REAL team was incredibly responsive.”<br>—
+            Jonathan M., California</div>
+        </div>
+
+        <div class="min-w-[250px] w-[250px] bg-white p-4 rounded-lg shadow-md text-left flex-shrink-0">
+          <img src="roll.jpg"
+            class="w-full h-28 object-contain rounded-md mb-3 transition-transform duration-300 hover:scale-110 cursor-pointer"
+            onclick="openFullscreen(this)" />
+          <h3 class="text-lg font-semibold text-[#1E3A8A] mb-2">Portable 3D-Printed EV Enclosure</h3>
+          <p class="text-sm text-gray-700 mb-3">Robust, waterproof housing for a US-based EV startup.</p>
+          <div class="border-t pt-3 text-sm italic text-gray-600">“The V2REAL team was incredibly responsive.”<br>—
+            Jonathan M., California</div>
+        </div>
+
+        <div class="min-w-[250px] w-[250px] bg-white p-4 rounded-lg shadow-md text-left flex-shrink-0">
+          <img src="roll.jpg"
+            class="w-full h-28 object-contain rounded-md mb-3 transition-transform duration-300 hover:scale-110 cursor-pointer"
+            onclick="openFullscreen(this)" />
+          <h3 class="text-lg font-semibold text-[#1E3A8A] mb-2">Portable 3D-Printed EV Enclosure</h3>
+          <p class="text-sm text-gray-700 mb-3">Robust, waterproof housing for a US-based EV startup.</p>
+          <div class="border-t pt-3 text-sm italic text-gray-600">“The V2REAL team was incredibly responsive.”<br>—
+            Jonathan M., California</div>
+        </div>
+
+        <div class="min-w-[250px] w-[250px] bg-white p-4 rounded-lg shadow-md text-left flex-shrink-0">
+          <img src="roll.jpg"
+            class="w-full h-28 object-contain rounded-md mb-3 transition-transform duration-300 hover:scale-110 cursor-pointer"
+            onclick="openFullscreen(this)" />
+          <h3 class="text-lg font-semibold text-[#1E3A8A] mb-2">Portable 3D-Printed EV Enclosure</h3>
+          <p class="text-sm text-gray-700 mb-3">Robust, waterproof housing for a US-based EV startup.</p>
+          <div class="border-t pt-3 text-sm italic text-gray-600">“The V2REAL team was incredibly responsive.”<br>—
+            Jonathan M., California</div>
+        </div>
+
+        <div class="min-w-[250px] w-[250px] bg-white p-4 rounded-lg shadow-md text-left flex-shrink-0">
+          <img src="roll.jpg"
+            class="w-full h-28 object-contain rounded-md mb-3 transition-transform duration-300 hover:scale-110 cursor-pointer"
+            onclick="openFullscreen(this)" />
+          <h3 class="text-lg font-semibold text-[#1E3A8A] mb-2">Portable 3D-Printed EV Enclosure</h3>
+          <p class="text-sm text-gray-700 mb-3">Robust, waterproof housing for a US-based EV startup.</p>
+          <div class="border-t pt-3 text-sm italic text-gray-600">“The V2REAL team was incredibly responsive.”<br>—
+            Jonathan M., California</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Viewer -->
+  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 hidden">
+    <img id="fullscreenImage" src="" class="max-w-full max-h-full" />
+    <button onclick="closeFullscreen()" class="absolute top-4 right-4 text-white text-3xl font-bold">&times;</button>
+  </div>
+
+  <script>
+    function openFullscreen(img) {
+      const modal = document.getElementById("imageModal");
+      const fullImg = document.getElementById("fullscreenImage");
+      fullImg.src = img.src;
+      modal.classList.remove("hidden");
+    }
+
+    function closeFullscreen() {
+      const modal = document.getElementById("imageModal");
+      modal.classList.add("hidden");
+    }
+  </script>
+
+  <!-- Team Members Footer Section -->
+  <section id="team" class="bg-gray-900 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-8">Meet the Team</h2>
+
+      <!-- Flex container to center the cards -->
+      <div class="flex justify-center flex-wrap gap-8">
+
+        <!-- Team Member 1 -->
+        <div class="bg-gray-800 p-4 rounded-lg shadow-lg w-64">
+          <img src="tm1.jpg" alt="Team Member 1" class="w-24 h-24 mx-auto rounded-full mb-4 object-cover">
+          <h3 class="text-xl font-semibold">Swastik Biswal</h3>
+          <p class="text-sm text-gray-300">Structural Analyst</p>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="bg-gray-800 p-4 rounded-lg shadow-lg w-64">
+          <img src="tm2.jpg" alt="Team Member 2" class="w-24 h-24 mx-auto rounded-full mb-4 object-cover">
+          <h3 class="text-xl font-semibold">Sarthak Chand</h3>
+          <p class="text-sm text-gray-300">CAD & Simulation Expert</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#0f172a] text-center py-6 text-sm text-gray-400 border-t border-white/10">
+    &copy; 2025 V2REAL. All rights reserved.
+  </footer>
+</body>
+
+</html>
